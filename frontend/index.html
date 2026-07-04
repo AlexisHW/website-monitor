@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Monitor</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🔍 Website Monitor</h1>
+            <p class="subtitle">Мониторинг доступности веб-сайтов</p>
+        </header>
+        
+        <main class="main-content">
+            <!-- Add/Edit Host Modal -->
+            <div id="hostModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="modalTitle">Добавить сайт</h2>
+                        <button class="close-btn" onclick="closeModal()">&times;</button>
+                    </div>
+                    <form id="hostForm">
+                        <input type="hidden" id="hostId">
+                        <div class="form-group">
+                            <label for="hostName">Название сайта</label>
+                            <input type="text" id="hostName" required placeholder="Мой сайт">
+                        </div>
+                        <div class="form-group">
+                            <label for="hostUrl">URL сайта</label>
+                            <input type="url" id="hostUrl" required placeholder="https://example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="checkInterval">Интервал проверки (секунды)</label>
+                            <input type="number" id="checkInterval" min="30" max="3600" value="300">
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="isActive" checked>
+                                Активен
+                            </label>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="closeModal()">Отмена</button>
+                            <button type="submit" class="btn btn-primary">Сохранить</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Hosts List -->
+            <section class="hosts-section">
+                <div class="section-header">
+                    <h2>Список сайтов</h2>
+                    <button class="btn btn-primary" onclick="openAddModal()">+ Добавить сайт</button>
+                </div>
+                
+                <div id="hostsList" class="hosts-grid">
+                    <!-- Hosts will be loaded here -->
+                </div>
+            </section>
+            
+            <!-- Host Details Modal -->
+            <div id="detailsModal" class="modal">
+                <div class="modal-content modal-large">
+                    <div class="modal-header">
+                        <h2 id="detailsTitle">Детали сайта</h2>
+                        <button class="close-btn" onclick="closeDetailsModal()">&times;</button>
+                    </div>
+                    <div id="detailsContent">
+                        <!-- Details will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
